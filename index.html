@@ -26,7 +26,6 @@
   }
   html[lang=en] body{font-family:'Jost',sans-serif;font-weight:300}
 
-  /* علامة مائية */
   .water{position:fixed;z-index:0;pointer-events:none;width:520px;max-width:120vw;bottom:-60px;inset-inline-end:-120px;opacity:.09;color:var(--gold3)}
   header,main,footer,.lang{position:relative;z-index:1}
 
@@ -34,7 +33,6 @@
     backdrop-filter:blur(6px);border-radius:30px;padding:7px 16px;font-family:'Jost',sans-serif;font-size:13px;letter-spacing:1px;
     color:var(--gold3);cursor:pointer;width:auto;margin:0;box-shadow:none}
 
-  /* الشعار */
   header{text-align:center;padding:52px 16px 14px}
   .logo{width:170px;height:auto;margin:0 auto;display:block;color:var(--gold);filter:drop-shadow(0 6px 10px rgba(140,112,72,.18))}
   .crown{width:64px;display:block;margin:0 auto 4px}
@@ -74,6 +72,10 @@
   .card.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold2),0 12px 28px rgba(183,154,107,.32);transform:translateY(-3px)}
   .card.sel::after{content:"✓";position:absolute;top:14px;inset-inline-end:14px;width:26px;height:26px;border-radius:50%;
     background:var(--gold);color:#fff;display:grid;place-items:center;font-size:14px}
+  .card.off{cursor:not-allowed;box-shadow:none}
+  .card.off img{filter:grayscale(.7);opacity:.55}
+  .card.off b{color:var(--taupe)}
+  .card.off span{font-family:inherit;font-size:13px;font-weight:500;color:var(--taupe);line-height:1.6;padding-top:2px}
 
   form{background:rgba(255,251,245,.8);backdrop-filter:blur(8px);border-radius:24px;padding:18px;border:1px solid var(--line);box-shadow:0 14px 40px rgba(120,95,60,.1)}
   label{display:block;margin:14px 0 6px;font-size:13px;color:var(--taupe);font-weight:500}
@@ -100,16 +102,12 @@
 </head>
 <body>
 
-
-
 <header>
-  <!-- لو عندك ملف الشعار الأصلي: ضعه في LOGO_URL (فوق في الإعدادات) و سيظهر بدل الرسم -->
   <div id="logoBox">
     <svg class="crown" viewBox="0 0 80 50" fill="none" stroke="#b79a6b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M12 40 L8 14 L24 26 L40 8 L56 26 L72 14 L68 40 Z"/><path d="M12 46 H68"/>
       <circle cx="8" cy="12" r="2.4" fill="#b79a6b"/><circle cx="40" cy="6" r="2.4" fill="#b79a6b"/><circle cx="72" cy="12" r="2.4" fill="#b79a6b"/>
     </svg>
-    
   </div>
   <h1 class="brand">SWANELIA</h1>
   <div class="tag">Grace inspired by nature</div>
@@ -158,33 +156,25 @@
 
 <script>
 /* ============================================================
-   ⚙️ الإعدادات — هنا تعدّل كل شيء
+   ⚙️ الإعدادات
    ============================================================ */
 
-// رقم واتساب (بصيغة دولية بدون + و بدون 0): 0555123456 -> 213555123456
 const WHATSAPP = "213555000000";
 
-// استقبال الطلبات في Google Sheets: ضع هنا رابط Apps Script (الشرح في الأسفل)
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbyr4_oHkj-uERZmsZod2bjNf-KCs3dsnXtEdawQ42T1h0bfaRZrdm9Pgp2CAmxkSE0TtA/exec";
 
-// (اختياري) استقبال الطلبات في تيليغرام أيضا (اتركهما فارغين لاستعمال واتساب بدلا منه)
-const TELEGRAM_TOKEN = "";    // التوكن الذي يعطيك إياه @BotFather
-const TELEGRAM_CHAT_ID = "";  // رقم حسابك (من @userinfobot)
+const TELEGRAM_TOKEN = "";
+const TELEGRAM_CHAT_ID = "";
 
-// رابط ملف الشعار الأصلي (مثلا "logo.png" بعد وضعه بجانب index.html). اتركه فارغا لاستعمال الشعار المكتوب (الاسم + التاج).
 const LOGO_URL = "";
 
-// المنتجات: ar = الاسم بالعربية ، en = الاسم بالإنجليزية ، price = السعر بالدينار ، img = رابط الصورة
-// لإضافة منتج انسخ سطرا كاملا. للحذف امسح السطر.
+// price: null  = غير متوفر حاليا (Currently unavailable). لتفعيل المنتج ضع السعر مكان null
 const PRODUCTS = [
-  { ar: "فستان صيفي", en: "Summer Dress", price: 3500, img: "https://placehold.co/400x500/f0dccb/8c7048?text=1" },
-  { ar: "عباية",      en: "Abaya",        price: 5200, img: "https://placehold.co/400x500/f0dccb/8c7048?text=2" },
-  { ar: "قميص",       en: "Shirt",        price: 2800, img: "https://placehold.co/400x500/f0dccb/8c7048?text=3" },
-  { ar: "بنطلون",     en: "Trousers",     price: 3200, img: "https://placehold.co/400x500/f0dccb/8c7048?text=4" }
+  { ar: "فستان صيفي",   en: "Summer Dress",    price: null, img: "https://placehold.co/400x500/f0dccb/8c7048?text=1" },
+  { ar: "عباية",        en: "Abaya",           price: null, img: "https://placehold.co/400x500/f0dccb/8c7048?text=2" },
+  { ar: "خمار باشمينا", en: "Khimar Pashmina", price: 1200, img: "https://placehold.co/400x500/f0dccb/8c7048?text=3" }
 ];
 
-// أسعار التوصيل: [رقم, الاسم بالعربية, الاسم بالإنجليزية/الفرنسية, سعر المنزل, سعر المكتب]
-// لتغيير سعر ولاية: غيّر الرقمين الأخيرين في سطرها فقط.
 const WILAYAS = [
  [1,"أدرار","Adrar",1100,750],[2,"الشلف","Chlef",700,400],[3,"الأغواط","Laghouat",900,550],
  [4,"أم البواقي","Oum El Bouaghi",800,450],[5,"باتنة","Batna",800,450],[6,"بجاية","Béjaïa",700,450],
@@ -203,7 +193,6 @@ const WILAYAS = [
  [43,"ميلة","Mila",700,450],[44,"عين الدفلى","Aïn Defla",700,450],[45,"النعامة","Naâma",1000,600],
  [46,"عين تموشنت","Aïn Témouchent",700,450],[47,"غرداية","Ghardaïa",1000,550],[48,"غليزان","Relizane",700,450],
  [49,"تيميمون","Timimoun",1300,750],
- // 50 برج باجي مختار و 54 عين قزام غير موجودتين في الجدول — أضفهما إذا عرفت أسعارهما:
  // [50,"برج باجي مختار","Bordj Badji Mokhtar",0000,0000],
  [51,"أولاد جلال","Ouled Djellal",900,550],[52,"بني عباس","Béni Abbès",1300,800],[53,"عين صالح","In Salah",1400,950],
  // [54,"عين قزام","In Guezzam",0000,0000],
@@ -211,21 +200,20 @@ const WILAYAS = [
  [58,"المنيعة","El Meniaa",1000,550]
 ];
 
-// النصوص (عربي / إنجليزي)
 const T = {
   ar:{ h1:"اختاري المنتج / Choose your piece", h2:"معلومات التوصيل / Delivery details", name:"الاسم / Name", phone:"الهاتف / Phone",
        wilaya:"الولاية / Wilaya", commune:"البلدية / Commune", dtype:"نوع التوصيل / Delivery", home:"المنزل / Home",
        desk:"مكتب / Stop desk", qty:"الكمية / Quantity", sProd:"المنتج / Product", sDel:"التوصيل / Delivery", sTot:"المجموع / Total",
        send:"تأكيد الطلب / Confirm order", phName:"الاسم و اللقب / Full name", phCommune:"اسم البلدية / Commune name",
-       pick:"اختر الولاية / Select wilaya", cur:"دج", btn:"" }
+       pick:"اختر الولاية / Select wilaya", cur:"دج", na:"غير متوفر حاليا<br>Currently unavailable", btn:"" }
 };
 
 /* ============================================================
    ⛔ ما تحت هذا السطر لا تحتاج تعديله
    ============================================================ */
 const $ = id => document.getElementById(id);
-let selected = 0, lang = "ar";
-
+const isOff = p => p.price == null;
+let selected = Math.max(0, PRODUCTS.findIndex(p => !isOff(p))), lang = "ar";
 
 if(LOGO_URL){ $("logoBox").innerHTML = `<img class="logo-img" src="${LOGO_URL}" alt="Swanelia">`; }
 
@@ -235,10 +223,11 @@ const fmt = n => n.toLocaleString("fr-DZ") + " " + T[lang].cur;
 function renderProducts(){
   $("products").innerHTML = "";
   PRODUCTS.forEach((p,i)=>{
+    const off = isOff(p);
     const d = document.createElement("div");
-    d.className = "card" + (i===selected?" sel":"");
-    d.innerHTML = `<img src="${p.img}" alt=""><b>${p.ar} / ${p.en}</b><span>${fmt(p.price)}</span>`;
-    d.onclick = ()=>{ selected=i; renderProducts(); calc(); };
+    d.className = "card" + (off ? " off" : "") + (i===selected && !off ? " sel" : "");
+    d.innerHTML = `<img src="${p.img}" alt=""><b>${p.ar} / ${p.en}</b><span>${off ? T[lang].na : fmt(p.price)}</span>`;
+    if(!off) d.onclick = ()=>{ selected=i; renderProducts(); calc(); };
     $("products").appendChild(d);
   });
 }
@@ -265,7 +254,7 @@ function delivery(){
   return dtype()==="home" ? w[3] : w[4];
 }
 function calc(){
-  const prod = PRODUCTS[selected].price * (parseInt($("qty").value)||1);
+  const prod = (PRODUCTS[selected].price || 0) * (parseInt($("qty").value)||1);
   const del = delivery();
   $("sProd").textContent = fmt(prod);
   $("sDel").textContent = fmt(del);
@@ -274,11 +263,11 @@ function calc(){
 ["wilaya","qty"].forEach(id=>$(id).addEventListener("input",calc));
 document.querySelectorAll('input[name="dtype"]').forEach(r=>r.addEventListener("change",calc));
 
-// إرسال الطلب عبر واتساب (الرسالة تصلك دائما بالعربية)
 $("form").addEventListener("submit",e=>{
   e.preventDefault();
   const w = WILAYAS.find(x=>x[0]==$("wilaya").value);
   const p = PRODUCTS[selected];
+  if(isOff(p)){ alert("غير متوفر حاليا / Currently unavailable"); return; }
   const qty = parseInt($("qty").value)||1;
   const del = delivery();
   const msg =
